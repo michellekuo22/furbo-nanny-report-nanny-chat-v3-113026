@@ -46,6 +46,9 @@ img { display: block; }
   transform: translateX(-50%); width: 134px; height: 5px; border-radius: 100px;
   background: rgba(0,0,0,0.28); z-index: 70; pointer-events: none; }
 .screen.kb-open::after { display: none; }
+/* home indicator line at the bottom of the Vet Brief, Edit Log and Learn more sheets (Figma: black, 134 x 5, 8px from the bottom) */
+#vb-sheet.show::after, #lm-sheet.show::after, .ne-sheet.show::after { content: ''; position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 100px; background: #000; z-index: 8; pointer-events: none; }
+.ne-sheet.qw::after { display: none; }
 @media (max-width: 480px) {
   body { background: var(--color-white-100); }
   #root { width: 100% !important; height: 100dvh !important; transform: none !important; }
@@ -1128,7 +1131,7 @@ img { display: block; }
 .vb-tr .l span { display: inline-flex; align-items: center; gap: 2px; font-size: 10px; line-height: 13px; color: #7C7C7C; }
 .vb-tr .l span img { width: 16px; height: 16px; }
 .vb-tr p { margin: 2px 0 0; font-size: 14px; line-height: 20px; color: #434343; }
-.vb-f { flex: none; display: flex; gap: 12px; padding: 12px 24px calc(20px + env(safe-area-inset-bottom, 0px)); background: #FBF9F5; }
+.vb-f { flex: none; display: flex; gap: 12px; padding: 12px 24px calc(68px + env(safe-area-inset-bottom, 0px));   /* Figma: 68px from the buttons to the bottom edge (home indicator room) */ background: #FBF9F5; }
 .vb-f button { flex: 1; height: 48px; border-radius: 12px; font-size: 16px; line-height: 22px; font-weight: 700; color: #434343; }
 .vb-f .b1 { border: 1px solid rgba(67,67,67,.3); } .vb-f .b2 { background: #F7CD3D; }
 
@@ -1355,7 +1358,7 @@ img { display: block; }
 .ne-sheet.show { display: block; }
 .ne-sheet .sc { position: absolute; inset: 0; background: rgba(0,0,0,0); transition: background .3s ease; }
 .ne-sheet.on .sc { background: rgba(0,0,0,.5); }
-.ne-sheet .sh { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 24px 36px; display: flex; flex-direction: column; gap: 16px; background: #fff; border-radius: 32px 32px 0 0; transform: translateY(100%); transition: transform .34s cubic-bezier(.2,.9,.25,1); }
+.ne-sheet .sh { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 24px 66px; display: flex; flex-direction: column; gap: 16px; background: #fff; border-radius: 32px 32px 0 0; transform: translateY(100%); transition: transform .34s cubic-bezier(.2,.9,.25,1); }
 .ne-sheet.on .sh { transform: none; }
 .ne-sheet .sh-h { display: flex; align-items: center; justify-content: space-between; }
 .ne-sheet .sh-h h3 { margin: 0; font-size: 24px; line-height: 34px; font-weight: 700; color: #434343; }
